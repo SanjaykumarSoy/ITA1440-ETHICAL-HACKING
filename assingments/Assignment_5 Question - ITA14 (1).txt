@@ -1,0 +1,429 @@
+﻿Assignment – 5  
+ ITA14 Ethical Hacking  
+ Hacking Operating Systems and Applications Nature: Individual · Duration: One Week  Total Marks: 50 (Part A 25, Part B 25). 
+Course Outcome 5 (CO5): Analyze vulnerabilities in Windows and Linux systems and evaluate security  weaknesses in messaging, web, and mobile applications using appropriate exploitation  
+PART A – Analytical Modeling & Algorithm Development (25 Marks) 
+Develop a clear and logical approach for solving the given operating-system and application security  problems. 
+TASK A1 – Design an OS Vulnerability Assessment Workflow  
+Windows and Linux Assessment Design with Kali Tools – 7 Marks 
+A company asks you to assess one Windows server and one Linux server in an authorized test  environment. You are not told which tools or techniques to use. Based on the targets and the security  question, you must design the appropriate workflow. 
+A1.1 – Identify the Assessment Requirements | 1 Mark 
+Identify: 
+• Scope, authorization and rules of engagement 
+• Information required about each target (IP, OS, services, users, shares) 
+• Expected outputs of the assessment 
+• Assessment objective for each OS 
+• Key decision the client has to make 
+A1.2 – Choose Appropriate Tools | 1 Mark 
+For Windows and for Linux, choose suitable Kali tools for information gathering and enumeration.  Consider: 
+• Nmap and NSE scripts 
+• enum4linux, smbclient, rpcclient 
+• rpcinfo and showmount 
+• OpenVAS / GVM
+• Metasploit Framework (lab verification only) 
+Briefly justify why each selected tool is appropriate and why you rejected the others. A1.3 – Design the Assessment Workflow | 1 Mark 
+Develop a logical sequence: Information Gathering → Enumeration → Vulnerability Identification →  Verification → Evidence → Hardening Advice. Explain which steps are passive, which are active and  which can disturb the target, and where you would stop and ask for permission. 
+A1.4 – Analyse Windows Weaknesses | 2 Marks 
+For the Windows server, analyse how each of the following can expose the system, how you would  check for it using Kali tools, and how it would be fixed: 
+• Exposed RPC services 
+• Null sessions 
+• Weak share permissions 
+• Unpatched services that need controlled exploitation to confirm 
+Your answer should show how the findings link together into one attack path. 
+A1.5 – Analyse Linux Weaknesses | 1 Mark 
+For the Linux server, explain the risk and the Kali-based check for: unconnected (unnecessary) services,  R-services with hosts.equiv and .rhosts trust, NFS exports, risky file permissions (SUID, world writable), and buffer-overflow-prone programs. 
+A1.6 – Interpret and Communicate the Results | 1 Mark 
+Assume the assessment produces scan output and screenshots. Explain how you would decide: 
+• Which findings are real and which are false positives 
+• How to rate severity (for example CVSS) and prioritise fixes 
+• How to present the findings to technical and non-technical readers 
+Evidence Expected: Requirement analysis, tool selection, workflow, Windows and Linux weakness  analysis and result interpretation. 
+TASK A2 – Optimize an OS Assessment Workflow  
+Redesigning a Weak Assessment Plan – 5 Marks 
+A junior tester proposes the following plan for a lab network containing Windows and Linux hosts: 
+1. Run an aggressive Nmap scan with all scripts against every host 
+2. Run the same Metasploit exploit against every host 
+3. Try the default password list on every service found 
+4. Record only the hosts that crashed or gave a shell 
+5. Send the screenshots to the client 
+The team wants to find the real operating-system weaknesses with minimum disruption.
+A2.1 – Identify Limitations in the Plan | 1 Mark 
+Identify two major problems in the proposed plan. Explain why applying the same technique to every  host and every service is inappropriate. 
+A2.2 – Redesign the Enumeration Strategy | 1 Mark 
+Develop an improved strategy. Select suitable Kali tools and techniques for: 
+• Discovering live hosts and open services 
+• Enumerating RPC, null sessions and shares on Windows 
+• Enumerating R-services, NFS exports and unneeded services on Linux 
+• Checking file permissions after access is granted in the lab 
+A2.3 – Design an Appropriate Technique for Each Objective | 2 Marks 
+The client has three objectives: 
+1. Find out whether anonymous users can list users or shares on the Windows host. 2. Find out whether the Linux host trusts other hosts without a password. 
+3. Confirm whether a reported vulnerable service can actually be exploited, with minimum risk to  the target. 
+Select the most suitable tool or technique for each objective (for example enumeration tool, NSE script,  vulnerability scanner or controlled Metasploit module) and provide a technical justification. 
+A2.4 – Evaluate and Challenge the Result | 1 Mark 
+The scanner reports a critical vulnerability but the exploit attempt fails. Propose two actions you could  take in Kali to investigate whether the finding is a false positive or the exploit simply needs adjusting  (consider version checks, banner grabbing, patch level, firewall, payload choice and target settings). 
+Evidence Expected: Diagnosis of the weak plan, a redesigned enumeration strategy, a justified  technique for each objective and improvement actions. 
+TASK A3 – Evaluate OS Hacking Tools and Techniques 5 Marks 
+Consider the following requirements in an authorized assessment of a Windows and a Linux host: 
+1. Enumerate RPC services on the Windows host 
+2. Test for null sessions and review share permissions 
+3. Identify weak NFS exports on the Linux host 
+4. Detect R-service trust relationships (hosts.equiv, .rhosts) 
+5. Find insecure file permissions (SUID, world-writable files) 
+Complete the following analysis:
+Requirement 
+	Recommende d Kali Tool /  Technique
+	Target OS 
+	Why is it  Suitable?
+	Alternative  Tool
+	Risk to  Target
+	
+
+
+
+Requirement 
+	Recommende d Kali Tool /  Technique
+	Target OS 
+	Why is it  Suitable?
+	Alternative  Tool
+	Risk to  Target
+	RPC enumeration
+	
+
+	
+
+	
+
+	
+
+	
+
+	Null session and share  permissions
+	
+
+	
+
+	
+
+	
+
+	
+
+	NFS exports
+	
+
+	
+
+	
+
+	
+
+	
+
+	R-services trust
+	
+
+	
+
+	
+
+	
+
+	
+
+	File permissions
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+
+
+A3.1 – Evaluate the Tool Choices | 2 Marks 
+Evaluate the suitability of the tools you selected. Justify why a particular tool is more appropriate than  its alternative for each requirement, considering accuracy, detail of output, speed and risk of disturbing  the target. 
+A3.2 – Compare Tool Approaches | 2 Marks 
+Compare three approaches: dedicated enumeration tools (enum4linux, smbclient, rpcinfo, showmount),  Nmap NSE scripts, and Metasploit auxiliary modules, with respect to: 
+• Ease of use and customization 
+• Depth of information obtained 
+• Reporting and evidence quality 
+• Suitability for Windows vs Linux targets 
+Recommend the most appropriate approach for the given assessment and justify it. A3.3 – Evaluate the Need for Exploitation | 1 Mark 
+A student proposes to exploit every vulnerability found, because "a shell is the only real proof". Evaluate  this proposal and identify one situation where non-exploitative verification is the better choice. 
+Evidence Expected: A completed comparison table, justified tool choices, an evaluation of the  approaches and a recommendation. 
+TASK A4 – Evaluate Application Hacking Approaches  
+Messaging Systems, Web Applications, Mobile Applications and Databases – 4 Marks 
+A security team must assess four application areas in an authorized lab: a mail (messaging) server, a web  application, an Android mobile application and a database server. 
+For each area, prepare a concise analysis:
+Application Area 
+	Typical  
+Weakness
+	Suitable  
+Kali Tool
+	Why is it  Suitable?
+	Evidence  
+that  
+Confirms the  Weakness
+	Defensive  
+Control
+	Messaging system (SMTP / mail)
+	
+
+	
+
+	
+
+	
+
+	
+
+	Web application
+	
+
+	
+
+	
+
+	
+
+	
+
+	Mobile application
+	
+
+	
+
+	
+
+	
+
+	
+
+	Database
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+
+
+A4.1 – Evaluate Approach Suitability | 2 Marks 
+Evaluate the suitability of automated scanning, manual proxy-based testing (OWASP ZAP / Burp Suite),  static analysis (apktool, jadx, MobSF) and credential/configuration review for the four areas. Justify each  choice based on the nature of the application and the purpose of the test. 
+A4.2 – Compare Testing Approaches | 1 Mark 
+Suppose a web application is tested both with an automated scanner (for example Nikto or OWASP ZAP  automatic scan) and with manual proxy testing. Identify two criteria for comparing the two approaches  and explain them. 
+A4.3 – Evaluate Scan Results | 1 Mark 
+Suppose a scanner reports 80 findings, but manual checking confirms only 12. Evaluate the possible  reasons and recommend one suitable remedy. 
+Inquiry: Why is a successful exploit, or a high scanner score, alone insufficient evidence for a security  decision? 
+Evidence Expected: Correct tool selection, comparison of testing approaches, evaluation of results and  reasoning for the security context. 
+TASK A5 – Analyze When an Automated Scan Is Insufficient | BTL4 – Analyze | K4 Assessment Depth and Responsibility – 4 Marks 
+A team plans to run one OpenVAS/GVM scan against all operating systems and applications, and to  submit the scanner's PDF as the final assessment. The team lead says this is easy to run and easy to  explain. However, management wants to know whether a deeper approach is needed. 
+A5.1 – Simple Approach Perspective | 1 Mark 
+Explain how a single automated vulnerability scan can be used to assess a Windows host, a Linux host  and a web application. Evaluate why it may become inadequate for issues such as null-session exposure,  NFS trust, logic flaws in web applications and insecure mobile data storage. 
+A5.2 – Alternative Approach Design | 2 Marks
+Design a structured approach for choosing between: Automated Scan → Manual Verification →  Controlled Exploitation (lab only). Your approach should explicitly consider: 
+• Target type and criticality 
+• Risk of disruption 
+• Likelihood of false positives 
+• Evidence required 
+• Legal authorization and rules of engagement 
+• Final selection of the assessment depth 
+The procedure should indicate how each stage is carried out with Kali tools, and when to stop and  escalate. 
+A5.3 – What Have We Sacrificed? | 1 Mark 
+Explain the distinction between finding a vulnerability and proving that it matters to the business.  Discuss why relying on exploitation success or scanner output alone may lead to poor or unethical  security decisions. 
+Evidence Expected: Approach selection reasoning, a structured procedure, a comparison and a  justification for the security context. 
+PART B – Implementation & Computational Investigation (25 Marks) 
+Part B assesses whether your tool choices and lab work produce meaningful, correct and defensible  results. You are expected to: Implement → Enumerate → Verify → Evaluate → Compare → Report.  Simply pasting tool output is insufficient. Your commands, screenshots, analysis and interpretation must  support a security decision. All work must be done in your own isolated lab. 
+TASK B1 – Enumerate and Assess Windows and Linux Targets  
+Information Gathering and Enumeration in the Lab – 7 Marks 
+Use a Kali Linux VM to assess one Windows lab target and one Linux lab target (for example  Metasploitable 2 or 3). 
+B1.1 – Prepare the Lab and Gather Information | 2 Marks 
+Write your scope and authorization statement, show your lab topology and snapshots, and perform host  discovery and port/service/OS detection with Nmap. Identify: 
+• Live hosts, open ports and service versions 
+• Operating system and likely patch level 
+• Services that look unnecessary (unconnected services) 
+• Targets that need deeper enumeration 
+Explain your scan choices (scan type, timing, scripts) and why they are safe for a lab. B1.2 – Implement the Enumeration | 2 Marks 
+Enumerate and record at least five distinct findings, covering both operating systems. For example:
+• Windows RPC services (rpcclient / enum4linux) 
+• Null-session access and user or share listing (smbclient / smbmap) 
+• Share permissions (read / write access for anonymous or low-privilege users) • Linux NFS exports (showmount / rpcinfo) 
+• R-services and trust files (hosts.equiv, .rhosts) and risky file permissions (SUID, world writable) after lab access is obtained 
+Each finding must include the command used, the evidence (output or screenshot) and your  interpretation. 
+B1.3 – Compare Tool Approaches | 1 Mark 
+Perform at least one enumeration task with two different tools (for example enum4linux vs  smbclient/rpcclient, or an Nmap NSE script vs a Metasploit auxiliary module). Compare them on: 
+• Readability of output 
+• Depth of information 
+• Speed and risk to the target 
+• Suitability for the target 
+B1.4 – Evaluate the Findings | 2 Marks 
+Analyze the collected data and identify: 
+• Most serious weaknesses and how they chain together 
+• False positives or findings you could not confirm 
+• Unexpected observations 
+• Which findings need verification or controlled exploitation next 
+Explain how this evidence would influence the hardening plan. 
+Evidence Expected: Commands, screenshots, scan files (Nmap XML, text output), a comparison and  interpreted findings for both operating systems. 
+TASK B2 – Controlled Exploitation and Hardening 
+Vulnerability Verification in the Lab – 5 Marks 
+Using the findings from Task B1, verify one Windows vulnerability and one Linux vulnerability in your  isolated lab, and then fix and retest them. Optionally, study a stack buffer overflow in a deliberately  vulnerable practice program that you compile yourself in the lab, using GDB to observe the crash and to  explain the defences (ASLR, stack canaries, NX/DEP). 
+Before executing, predict: 
+• Which verification method (Metasploit module, manual technique or non-exploitative check)  will be most reliable 
+• What could go wrong on the target (service crash, lockout, data change) 
+• What evidence will prove the weakness 
+Then carry out the verification with snapshots in place.
+B2.1 – Compare Verification Approaches | 2 Marks 
+Compare two approaches for the same weakness (for example non-exploitative version/configuration  check vs controlled Metasploit module): 
+Measure 
+	Approach A 
+	Approach B
+	Reliability of the result
+	
+
+	
+
+	Risk to the target
+	
+
+	
+
+	Evidence produced
+	
+
+	
+
+	Time and skill needed
+	
+
+	
+
+	Suitability for a production system
+	
+
+	
+
+	
+
+
+
+B2.2 – Investigate Technique Parameters | 1 Mark 
+Change at least two parameters (for example module options, target setting, payload choice, scan  timing or privilege level) and explain how each change affects the result and the risk. 
+B2.3 – Challenge the Technique | 1 Mark 
+Identify one situation in which controlled exploitation would be inappropriate or unsafe on a real  production system, and state the safer alternative. 
+B2.4 – Hardening Decision | 1 Mark 
+Apply one fix to each OS (for example disable null sessions, restrict a share, patch a service, remove an  R-service, restrict an NFS export, correct file permissions), repeat the check and show before-and-after  evidence. Recommend the most effective hardening measure and justify it. 
+Evidence Expected: Predictions, commands, before-and-after screenshots, a comparison table and a  justified hardening recommendation. 
+TASK B3 – Assess Applications in the Lab 
+Messaging Systems, Web, Mobile and Database Assessment – 8 Marks 
+Use deliberately vulnerable or self-built lab applications: a mail server (for example Postfix in your lab or  Metasploitable SMTP), DVWA / OWASP Juice Shop / bWAPP, a vulnerable Android app (DIVA or  InsecureBankv2), and a MySQL or PostgreSQL database on a lab host. 
+B3.1 – Web Application Assessment | 2 Marks 
+Scan and test the web application using Nikto, OWASP ZAP or Burp Suite, and (in the lab only) sqlmap.  Identify and demonstrate at least three vulnerability classes, for example SQL injection, cross-site  scripting, weak authentication or insecure direct object reference. For each, report the request, the  evidence and why the application is vulnerable. 
+B3.2 – Messaging and Database Assessment | 2 Marks
+For the mail server, use Nmap SMTP scripts, smtp-user-enum, swaks and Wireshark to check user  enumeration, open relay behaviour, unencrypted authentication and header leakage. For the database,  check service exposure, default or weak credentials and excessive privileges in the lab. Report what you  found and the control that would stop it. 
+B3.3 – Mobile Application Analysis | 2 Marks 
+Analyse the vulnerable Android app using apktool, jadx and MobSF (and adb or Frida in the lab). Identify  at least three issues, for example hard-coded secrets, insecure local storage, weak transport security,  exported components or excessive permissions. Explain the risk to the user. 
+B3.4 – Compare and Validate the Findings | 2 Marks 
+Prepare an evidence table for all application findings: 
+Finding 
+	Tool Used 
+	Evidence 
+	CVSS / Severity 
+	Confirmed Manually (Yes/No) 
+	Fix
+	Finding 1
+	
+
+	
+
+	
+
+	
+
+	
+
+	Finding 2
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+
+
+Compare the automated results with your manual confirmation, identify at least one false positive or  limitation of the tools, and recommend an improvement to the testing approach. 
+Evidence Expected: Commands, screenshots, tool reports (ZAP/MobSF/Nikto exports), an evidence table  and a reliability analysis for the application findings. 
+TASK B4 – Reporting Results and Final Security Decision 
+Reporting a Real Security Decision – 5 Marks 
+The client wants to know which systems are most at risk, what must be fixed first, and whether the  environment can be considered acceptable. Use all your findings from B1, B2 and B3. 
+The management requires: 
+1. A clear picture of the weaknesses found in the operating systems 
+2. A clear picture of the weaknesses found in the applications 
+3. Evidence that can be repeated by the client 
+4. A prioritised remediation plan 
+5. A decision on whether the environment is acceptable for deployment 
+B4.1 – Prepare the Assessment Report | 2 Marks 
+Produce a professional penetration-test / vulnerability-assessment report (use Dradis, CherryTree,  Faraday, GVM export or LibreOffice Writer) containing: executive summary, scope and authorization,  methodology and tools, findings (with evidence and CVSS severity), risk rating, remediation steps and a  prioritised action list. 
+B4.2 – Challenge Your Findings | 1 Mark
+Identify one finding that could be misleading (for example a high CVSS score with low business impact, a  scanner false positive, or a weakness that is not reachable from the internet). Investigate the reason and  demonstrate one re-check in Kali that confirms or corrects the rating. 
+B4.3 – Final Security Decision Note | 2 Marks 
+Prepare a short Security Decision Note addressing: 
+• Which operating system or application presents the highest risk? 
+• Which tool or technique gave the most useful evidence? 
+• What evidence supports your ranking? 
+• What are the limitations of your assessment? 
+• Would you recommend the environment for deployment after the fixes? 
+Your conclusion must be based on lab evidence rather than only theoretical reasoning. 
+Evidence Expected: The complete report, supporting evidence files, re-test results and a final security  decision note. 
+Mark Distribution
+Question 
+	Assessed Area 
+	Marks
+	A1 
+	Design an OS Vulnerability Assessment Workflow 
+	7
+	A2 
+	Optimize an OS Assessment Workflow 
+	5
+	A3 
+	Evaluate OS Hacking Tools and Techniques 
+	5
+	A4 
+	Evaluate Application Hacking Approaches 
+	4
+	A5 
+	Analyze When an Automated Scan Is Insufficient 
+	4
+	B1 
+	Enumerate and Assess Windows and Linux Targets 
+	7
+	B2 
+	Controlled Exploitation and Hardening 
+	5
+	B3 
+	Assess Applications in the Lab 
+	8
+	B4 
+	Reporting Results and Final Security Decision 
+	5
+	Total 
+	
+
+	50
